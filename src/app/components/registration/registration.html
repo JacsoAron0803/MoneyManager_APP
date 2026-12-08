@@ -1,0 +1,29 @@
+<div class="col-lg-6 offset-lg-3">
+
+  <h3>Registration</h3>
+  <hr>
+
+  <div class="form-floating mb-3">
+    <input type="name" class="form-control" id="floatingInput" placeholder="username" [(ngModel)] = "newUser.name">
+    <label for="floatingInput">Username</label>
+  </div>
+
+  <div class="form-floating mb-3">
+    <input type="email" class="form-control" id="floatingInput" placeholder="name@example.com" [(ngModel)] = "newUser.email">
+    <label for="floatingInput">Email address</label>
+  </div>
+
+  <div class="form-floating mb-3">
+    <input type="password" class="form-control" id="floatingPassword" placeholder="Password" [(ngModel)] = "newUser.password">
+    <label for="floatingPassword">Password</label>
+  </div>
+
+  <div class="form-floating mb-3">
+    <input type="password" class="form-control" id="floatingPasswordConfirm" placeholder="Password confirm" [(ngModel)] = "newUser.confirm">
+    <label for="floatingPasswordConfirm">Password confirm</label>
+  </div>
+
+
+  <button class="btn btn-primary" (click)="registration()">Registration</button>
+
+</div>

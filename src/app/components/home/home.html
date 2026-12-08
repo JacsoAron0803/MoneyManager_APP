@@ -1,0 +1,140 @@
+
+<div class="home-page">
+
+  <!-- Hero section -->
+  <section class="hero-section container">
+    <div class="row align-items-center min-vh-75">
+
+      <div class="col-lg-7 text-center text-lg-start">
+        <span class="badge rounded-pill bg-success-subtle text-success px-3 py-2 mb-3">
+          <i class="bi bi-wallet2 me-2"></i>
+          Smart money management
+        </span>
+
+        <h1 class="display-3 fw-bold mb-4">
+          Take control of your
+          <span class="text-success">finances.</span>
+        </h1>
+
+        <p class="lead text-secondary mb-4">
+          Welcome to {{ appTitle() }}! Keep track of your income,
+          expenses and savings in one simple place.
+          Make smarter financial decisions every day.
+        </p>
+
+        <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center justify-content-lg-start">
+          <a routerLink="/registration" class="btn btn-success btn-lg px-4">
+            Get started
+            <i class="bi bi-arrow-right ms-2"></i>
+          </a>
+
+          <a routerLink="/login" class="btn btn-outline-success btn-lg px-4">
+            <i class="bi bi-box-arrow-in-right me-2"></i>
+            Sign in
+          </a>
+        </div>
+
+        <p class="text-secondary small mt-4">
+          <i class="bi bi-shield-check text-success me-2"></i>
+          Your finances, organized in one place.
+        </p>
+      </div>
+
+      <div class="col-lg-5 mt-5 mt-lg-0">
+        <div class="finance-card shadow-lg mx-auto">
+
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+              <p class="text-secondary mb-1">Your finances</p>
+              <h4 class="fw-bold mb-0">Overview</h4>
+            </div>
+            <div class="icon-box">
+              <i class="bi bi-graph-up-arrow"></i>
+            </div>
+          </div>
+
+          <div class="balance-box mb-4">
+            <p class="mb-2">Total balance</p>
+            <h2 class="fw-bold mb-0">Your money. Your control.</h2>
+          </div>
+
+          <div class="row g-3">
+            <div class="col-6">
+              <div class="stat-box">
+                <i class="bi bi-arrow-down-circle text-success fs-4"></i>
+                <p class="text-secondary small mt-2 mb-1">Income</p>
+                <h6 class="fw-bold mb-0">Track income</h6>
+              </div>
+            </div>
+
+            <div class="col-6">
+              <div class="stat-box">
+                <i class="bi bi-arrow-up-circle text-danger fs-4"></i>
+                <p class="text-secondary small mt-2 mb-1">Expenses</p>
+                <h6 class="fw-bold mb-0">Track spending</h6>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-4 p-3 rounded-3 bg-light">
+            <div class="d-flex align-items-center gap-2">
+              <i class="bi bi-piggy-bank fs-3 text-success"></i>
+              <div>
+                <h6 class="fw-bold mb-0">Build better habits</h6>
+                <small class="text-secondary">Plan, save and grow.</small>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Features section -->
+  <section class="features-section container py-5">
+
+    <div class="text-center mb-5">
+      <h2 class="fw-bold">Everything you need to manage your money</h2>
+      <p class="text-secondary">
+        Simple tools to help you stay on top of your finances.
+      </p>
+    </div>
+
+    <div class="row g-4">
+
+      <div class="col-md-4">
+        <div class="feature-card h-100">
+          <i class="bi bi-wallet2 feature-icon"></i>
+          <h5 class="fw-bold mt-3">Manage wallets</h5>
+          <p class="text-secondary mb-0">
+            Keep all your wallets and balances organized in one place.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="feature-card h-100">
+          <i class="bi bi-receipt feature-icon"></i>
+          <h5 class="fw-bold mt-3">Track transactions</h5>
+          <p class="text-secondary mb-0">
+            Easily record your income and expenses whenever you need.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="feature-card h-100">
+          <i class="bi bi-bar-chart-line feature-icon"></i>
+          <h5 class="fw-bold mt-3">View statistics</h5>
+          <p class="text-secondary mb-0">
+            Understand your spending habits with clear statistics.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</div>

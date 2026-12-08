@@ -1,0 +1,79 @@
+
+.home-page {
+  background: #f8faf9;
+  min-height: 100vh;
+}
+
+.min-vh-75 {
+  min-height: 75vh;
+}
+
+.hero-section {
+  padding-top: 40px;
+  padding-bottom: 50px;
+}
+
+.finance-card {
+  background: white;
+  border-radius: 24px;
+  padding: 30px;
+  max-width: 420px;
+}
+
+.icon-box {
+  width: 48px;
+  height: 48px;
+  background: #e8f5ed;
+  color: #198754;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+}
+
+.balance-box {
+  background: linear-gradient(135deg, #198754, #126b42);
+  color: white;
+  padding: 25px;
+  border-radius: 18px;
+}
+
+.balance-box h2 {
+  font-size: 1.4rem;
+}
+
+.stat-box {
+  background: #f8faf9;
+  border-radius: 15px;
+  padding: 18px;
+  height: 100%;
+}
+
+.feature-card {
+  background: white;
+  padding: 30px;
+  border-radius: 18px;
+  border: 1px solid #e9eeeb;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.07);
+}
+
+.feature-icon {
+  font-size: 35px;
+  color: #198754;
+}
+
+@media (max-width: 991px) {
+  .hero-section {
+    padding-top: 30px;
+  }
+
+  .min-vh-75 {
+    min-height: auto;
+  }
+}
