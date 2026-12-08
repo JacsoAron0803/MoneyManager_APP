@@ -1,15 +1,28 @@
-# See https://docs.github.com/get-started/getting-started-with-git/ignoring-files for more about ignoring files.
 
-# Compiled output
+# Angular
 /dist
 /tmp
 /out-tsc
 /bazel-out
+/.angular/cache
 
-# Node
+# Node.js
 /node_modules
-npm-debug.log
-yarn-error.log
+npm-debug.log*
+yarn-error.log*
+logs
+*.log
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Compiled output
+build/
+coverage
+.nyc_output
+*.tsbuildinfo
 
 # IDEs and editors
 .idea/
@@ -28,17 +41,36 @@ yarn-error.log
 !.vscode/extensions.json
 !.vscode/mcp.json
 .history/*
+.vscode-test
 
 # Miscellaneous
-/.angular/cache
+.DS_Store
+Thumbs.db
 .sass-cache/
-/connect.lock
-/coverage
-/libpeerconnection.log
+.connect.lock
+libpeerconnection.log
 testem.log
 /typings
 __screenshots__/
 
-# System files
-.DS_Store
-Thumbs.db
+# Other caches
+.cache/
+.parcel-cache/
+.npm
+.eslintcache
+.stylelintcache
+.pnpm-store
+.turbo
+.nx/cache
+.astro/
+.vuepress/dist
+.nuxt/
+.next/
+.output/
+.nitro/
+.svelte-kit/
+.docusaurus/
+.serverless/
+.fusebox/
+.dynamodb/
+.firebase/
