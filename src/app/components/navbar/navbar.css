@@ -1,0 +1,63 @@
+
+.money-navbar {
+  background: #176b45;
+  padding: 12px 20px;
+  color: white;
+}
+
+.navbar-brand {
+  color: white;
+  font-size: 23px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.navbar-brand:hover {
+  color: #d7f5e4;
+}
+
+.navbar-user {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.username {
+  color: white;
+  font-weight: 500;
+}
+
+.nav-icon {
+  color: white;
+  background: transparent;
+  border: none;
+  font-size: 21px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.nav-icon:hover {
+  color: #bcebd0;
+}
+
+@media (max-width: 576px) {
+  .money-navbar {
+    padding: 10px;
+  }
+
+  .navbar-brand {
+    font-size: 19px;
+  }
+
+  .navbar-user {
+    gap: 10px;
+  }
+
+  .username {
+    font-size: 12px;
+  }
+
+  .nav-icon {
+    font-size: 18px;
+  }
+}

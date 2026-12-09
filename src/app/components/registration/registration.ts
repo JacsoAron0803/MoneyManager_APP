@@ -4,10 +4,11 @@ import { User } from '../../interfaces/user.interface';
 import { FormsModule } from '@angular/forms';
 import { ApiService } from '../../services/api.service';
 import { Router } from '@angular/router';
+import {RouterLink} from "@angular/router";
 
 @Component({
   selector: 'app-registration',
-  imports: [FormsModule],
+  imports: [FormsModule, RouterLink],
   templateUrl: './registration.html',
   styleUrl: './registration.css',
 })

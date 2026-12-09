@@ -1,0 +1,126 @@
+
+.registration-page {
+  min-height: 85vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 15px;
+  background: linear-gradient(135deg, #f3faf5, #e5f3e9);
+}
+
+.registration-card {
+  width: 100%;
+  max-width: 480px;
+  background: #ffffff;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 12px 40px rgba(31, 92, 54, 0.10);
+}
+
+.logo-icon {
+  width: 65px;
+  height: 65px;
+  margin: 0 auto 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e4f4e9;
+  color: #24834b;
+  border-radius: 18px;
+  font-size: 30px;
+}
+
+.registration-card h2 {
+  color: #204b32;
+  font-weight: 700;
+}
+
+.registration-card .form-control {
+  border: 1px solid #dce8df;
+  border-radius: 10px;
+}
+
+.registration-card .form-control:focus {
+  border-color: #39965d;
+  box-shadow: 0 0 0 0.2rem rgba(57, 150, 93, 0.15);
+}
+
+.registration-card .form-floating label {
+  color: #718078;
+}
+
+.btn-register {
+  background: #27834b;
+  color: white;
+  padding: 13px;
+  border-radius: 10px;
+  font-weight: 600;
+  border: none;
+  transition: 0.2s ease;
+}
+
+.btn-register:hover:not(:disabled) {
+  background: #1d683a;
+  color: white;
+  transform: translateY(-2px);
+}
+
+.btn-register:disabled {
+  background: #9abda5;
+  color: white;
+  cursor: not-allowed;
+}
+
+.login-link {
+  color: #27834b;
+  font-weight: 600;
+  text-decoration: none;
+  margin-left: 5px;
+}
+
+.login-link:hover {
+  color: #1d683a;
+  text-decoration: underline;
+}
+
+@media (max-width: 576px) {
+  .registration-card {
+    padding: 28px 22px;
+  }
+}
+
+
+/* Dark mode - Registration */
+:host-context([data-theme="dark"]) .registration-page {
+    background: #26372d !important;
+    min-height: 100vh;
+}
+
+:host-context([data-theme="dark"]) .registration-card {
+    background-color: #1e2b24;
+    color: #ffffff;
+}
+
+:host-context([data-theme="dark"]) .registration-card .text-muted {
+    color: #b8c5bd !important;
+}
+
+:host-context([data-theme="dark"]) .registration-card .form-control {
+    background-color: #26372d;
+    color: #ffffff;
+    border-color: #405748;
+}
+
+:host-context([data-theme="dark"]) .registration-card .form-control:focus {
+    background-color: #26372d;
+    color: #ffffff;
+}
+
+:host-context([data-theme="dark"]) .registration-card .form-control::placeholder {
+    color: #b8c5bd;
+}
+
+:host-context([data-theme="dark"]) .registration-card .logo-icon {
+    background-color: #26372d;
+    color: #8bd5a8;
+}

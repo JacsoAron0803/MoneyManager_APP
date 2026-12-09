@@ -2,11 +2,17 @@
 
 <app-navbar></app-navbar>
 
-<div class="container py-4">
+<div class="container-fluid py-4">
 
   <app-message></app-message>
 
-  <router-outlet [routerOutletData]="title()" />
+  <div class="main-layout">
+    <app-sidebar></app-sidebar>
+
+    <main class="main-content">
+      <router-outlet [routerOutletData]="title()" />
+    </main>
+  </div>
 
 </div>
 

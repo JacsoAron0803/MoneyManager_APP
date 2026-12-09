@@ -1,1 +1,73 @@
-<p>dashboard works!</p>
+
+<div class="container-fluid">
+
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h2>Dashboard</h2>
+      <p class="text-muted">Your financial overview</p>
+    </div>
+
+    <button class="btn btn-success" (click)="loadDashboard()">
+      <i class="bi bi-arrow-clockwise"></i> Refresh
+    </button>
+  </div>
+
+  <div *ngIf="loading" class="text-center my-5">
+    <div class="spinner-border text-success"></div>
+    <p class="mt-2">Loading dashboard...</p>
+  </div>
+
+  <div *ngIf="errorMessage" class="alert alert-danger">
+    {{ errorMessage }}
+  </div>
+
+  <div class="row g-4" *ngIf="!loading">
+
+    <div class="col-md-6 col-xl-3">
+      <div class="card dashboard-card">
+        <div class="card-body">
+          <i class="bi bi-wallet2 dashboard-icon"></i>
+          <h6>Total Balance</h6>
+          <h3>{{ totalBalance }} {{ currency }}</h3>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6 col-xl-3">
+      <div class="card dashboard-card">
+        <div class="card-body">
+          <i class="bi bi-arrow-down-circle dashboard-icon text-success"></i>
+          <h6>Monthly Income</h6>
+          <h3 class="text-success">
+            {{ monthlyIncome }} {{ currency }}
+          </h3>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6 col-xl-3">
+      <div class="card dashboard-card">
+        <div class="card-body">
+          <i class="bi bi-arrow-up-circle dashboard-icon text-danger"></i>
+          <h6>Monthly Expenses</h6>
+          <h3 class="text-danger">
+            {{ monthlyExpenses }} {{ currency }}
+          </h3>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6 col-xl-3">
+      <div class="card dashboard-card">
+        <div class="card-body">
+          <i class="bi bi-cash-stack dashboard-icon"></i>
+          <h6>Monthly Balance</h6>
+          <h3>
+            {{ Balance}} {{ currency }}
+          </h3>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

@@ -1,1 +1,39 @@
-/* You can add global styles to this file, and also import other style files */
+
+:root {
+  --page-bg: #f5f8f6;
+  --page-text: #263b30;
+  --card-bg: #ffffff;
+  --sidebar-bg: #eaf3ed;
+}
+
+:root[data-theme="dark"] {
+  --page-bg: #17231c;
+  --page-text: #edf5ef;
+  --card-bg: #24352b;
+  --sidebar-bg: #20352a;
+}
+
+body {
+  background: var(--page-bg);
+  color: var(--page-text);
+  transition: background 0.2s, color 0.2s;
+}
+
+.card {
+  background: var(--card-bg);
+  color: var(--page-text);
+}
+
+.sidebar {
+  background: var(--sidebar-bg);
+}
+
+:root[data-theme="dark"] .sidebar .nav-link {
+  color: #d7eadc;
+}
+
+:root[data-theme="dark"] .sidebar .nav-link:hover,
+:root[data-theme="dark"] .sidebar .nav-link.active {
+  background: #176b45;
+  color: white;
+}

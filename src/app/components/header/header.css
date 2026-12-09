@@ -1,0 +1,58 @@
+
+.main-header {
+  background: linear-gradient(135deg, #204b32, #27834b);
+  padding: 28px 20px;
+  box-shadow: 0 4px 15px rgba(31, 92, 54, 0.12);
+}
+
+.header-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 8px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.brand-icon {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 14px;
+  color: #ffffff;
+  font-size: 25px;
+}
+
+.brand h1 {
+  margin: 0;
+  color: #ffffff;
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.header-subtitle {
+  color: #d9efdf;
+  font-size: 14px;
+}
+
+@media (max-width: 576px) {
+  .main-header {
+    padding: 22px 15px;
+  }
+
+  .brand h1 {
+    font-size: 25px;
+  }
+}

@@ -1,1 +1,52 @@
-<p>navbar works!</p>
+
+<nav class="navbar money-navbar">
+  <div class="container-fluid">
+
+    <a class="navbar-brand" routerLink="/home">
+      <i class="bi bi-wallet2 me-2"></i>
+      MoneyManager
+    </a>
+
+    <div class="navbar-user ms-auto">
+
+      <span class="username">
+        <i class="bi bi-person-circle me-1"></i>
+        {{ loggedUser }}
+      </span>
+
+      <a
+        routerLink="/profile"
+        class="nav-icon"
+        title="Profile"
+        aria-label="Profile"
+      >
+        <i class="bi bi-person"></i>
+      </a>
+
+      <button
+        class="nav-icon"
+        type="button"
+        (click)="toggleTheme()"
+        [title]="isDarkMode ? 'Light Mode' : 'Dark Mode'"
+        aria-label="Toggle theme"
+      >
+        <i
+          class="bi"
+          [class.bi-sun]="isDarkMode"
+          [class.bi-moon-stars]="!isDarkMode"
+        ></i>
+      </button>
+
+      <button
+        class="nav-icon logout-button"
+        type="button"
+        (click)="logout()"
+        title="Logout"
+        aria-label="Logout"
+      >
+        <i class="bi bi-box-arrow-right"></i>
+      </button>
+
+    </div>
+  </div>
+</nav>
