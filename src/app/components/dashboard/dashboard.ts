@@ -1,6 +1,7 @@
 import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { ApiService } from '../../services/api.service';
 import {CommonModule} from '@angular/common';
+import {MessageService} from "../../services/message";
 
 @Component({
   selector: 'app-dashboard',
@@ -16,12 +17,11 @@ export class Dashboard implements OnInit {
 
   currency = 'HUF';
   loading = true;
-  errorMessage = '';
 
   walletsLoaded = false;
   statisticsLoaded = false;
 
-  constructor(private api: ApiService, private cdr: ChangeDetectorRef) {}
+  constructor(private api: ApiService, private cdr: ChangeDetectorRef, private messageService: MessageService) {}
 
   ngOnInit() {
     this.loadDashboard();
@@ -29,7 +29,6 @@ export class Dashboard implements OnInit {
 
   loadDashboard() {
     this.loading = true;
-    this.errorMessage = '';
 
     this.totalBalance = 0;
     this.monthlyIncome = 0;
@@ -48,7 +47,7 @@ export class Dashboard implements OnInit {
           this.walletsLoaded = true;
           this.checkLoading();
         } else {
-          this.currency = list[0].currency || 'HUF';
+          this.currency = list[0].currency;
 
           let loaded = 0;
 
@@ -63,9 +62,9 @@ export class Dashboard implements OnInit {
                   this.checkLoading();
                 }
               },
-              error: () => {
+              error: (err) => {
                 loaded++;
-                this.errorMessage = 'Unable to load wallet balance.';
+                this.messageService.show('danger', 'Error', err.error.error, 'bi-x-circle-fill');
 
                 if (loaded === list.length) {
                   this.walletsLoaded = true;
@@ -76,8 +75,8 @@ export class Dashboard implements OnInit {
           }
         }
       },
-      error: () => {
-        this.errorMessage = 'Unable to load wallets.';
+      error: (err) => {
+        this.messageService.show('danger', 'Error', err.error.error, 'bi-x-circle-fill');
         this.walletsLoaded = true;
         this.checkLoading();
       }
@@ -92,8 +91,8 @@ export class Dashboard implements OnInit {
         this.statisticsLoaded = true;
         this.checkLoading();
       },
-      error: () => {
-        this.errorMessage = 'Unable to load monthly statistics.';
+      error: (err) => {
+        this.messageService.show('danger', 'Error', err.error.error, 'bi-x-circle-fill');
         this.statisticsLoaded = true;
         this.checkLoading();
       }

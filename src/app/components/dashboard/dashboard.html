@@ -28,7 +28,7 @@
         <div class="card-body">
           <i class="bi bi-wallet2 dashboard-icon"></i>
           <h6>Total Balance</h6>
-          <h3>{{ totalBalance }} {{ currency }}</h3>
+          <h3>{{ totalBalance| number:'1.0-2'}} {{ currency }}</h3>
         </div>
       </div>
     </div>
@@ -39,7 +39,7 @@
           <i class="bi bi-arrow-down-circle dashboard-icon text-success"></i>
           <h6>Monthly Income</h6>
           <h3 class="text-success">
-            {{ monthlyIncome }} {{ currency }}
+            {{ monthlyIncome| number:'1.0-2'}} {{ currency }}
           </h3>
         </div>
       </div>
@@ -51,7 +51,7 @@
           <i class="bi bi-arrow-up-circle dashboard-icon text-danger"></i>
           <h6>Monthly Expenses</h6>
           <h3 class="text-danger">
-            {{ monthlyExpenses }} {{ currency }}
+            {{ monthlyExpenses| number:'1.0-2'}} {{ currency }}
           </h3>
         </div>
       </div>
@@ -63,7 +63,7 @@
           <i class="bi bi-cash-stack dashboard-icon"></i>
           <h6>Monthly Balance</h6>
           <h3>
-            {{ Balance}} {{ currency }}
+            {{ Balance| number:'1.0-2'}} {{ currency }}
           </h3>
         </div>
       </div>

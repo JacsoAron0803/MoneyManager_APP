@@ -50,12 +50,7 @@ export class Profile implements OnInit {
     this.apiService.update('auth/profile', ID, data).subscribe({
       next: (res: any) => {
         this.authService.login(res.token);
-        this.messageService.show(
-          'success',
-          'OK',
-          'Profile updated successfully!',
-          'bi-check-circle-fill'
-        );
+        this.messageService.show('success','OK','Profile updated successfully!','bi-check-circle-fill');
       },
       error: (err: any) => {
         this.messageService.show('danger', 'Error', err.error.error);

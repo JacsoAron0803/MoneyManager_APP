@@ -138,8 +138,22 @@ h2 {
   }
 
   .dashboard-card h3 {
-    font-size: 22px;
-  }
+  color: var(--page-text);
+  font-size: clamp(18px, 1.7vw, 25px);
+  font-weight: 700;
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  column-gap: 6px;
+  row-gap: 2px;
+  overflow-wrap: anywhere;
+}
+
+.dashboard-card h3 span {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
 
   .btn-success {
     padding: 9px 13px;

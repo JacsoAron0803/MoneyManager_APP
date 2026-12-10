@@ -32,13 +32,11 @@ export class Registration {
   registration(){
     this.apiService.register(this.newUser).subscribe({
 
-      // ha sikeres a regisztráció
       next: (res:any) => {
         this.messageService.show('success', 'OK', res.message, 'bi-check-circle-fill');
         this.router.navigate(['login']);
       },
 
-      // ha hiba van a regisztráció közben
       error: (err) => {
         this.messageService.show('danger','Error', err.error.error,'bi-x-circle-fill');
       }
