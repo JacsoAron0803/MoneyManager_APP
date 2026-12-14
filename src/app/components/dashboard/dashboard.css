@@ -159,3 +159,31 @@ h2 {
     padding: 9px 13px;
   }
 }
+.wallet-card {
+  cursor: pointer;
+  transition: transform .15s, box-shadow .15s;
+}
+.wallet-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 .5rem 1rem rgba(0, 0, 0, .15) !important;
+}
+/* Sötét mód: a kártyák és a táblázat a téma színeit használják */
+.card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  color: var(--page-text);
+}
+
+.table {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--page-text);
+  --bs-table-border-color: var(--border-color);
+  --bs-table-hover-bg: rgba(128, 128, 128, 0.1);
+  --bs-table-hover-color: var(--page-text);
+  color: var(--page-text);
+}
+
+.table thead th {
+  color: var(--page-text);
+  border-bottom: 2px solid var(--border-color);
+}

@@ -1,22 +1,179 @@
 <div class="container mt-4">
-  <h2 class="mb-4">My Wallets</h2>
+
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="mb-0">My Wallets</h2>
+
+    <button class="btn btn-success" (click)="createWallet()">
+      <i class="bi bi-plus-circle"></i> New wallet
+    </button>
+  </div>
 
   <div class="row">
-    <div class="col-12 col-sm-6 col-xl-4 mb-3" *ngFor="let wallet of wallets">
-      <div class="card shadow-sm h-100">
-        <div class="card-body">
-          <div class="d-flex justify-content-between align-items-center mb-3">
-            <h5 class="card-title mb-0">{{ wallet.name }}</h5>
-            <i class="bi bi-wallet2 fs-3"></i>
+  <div class="col-12 col-sm-6 col-xl-4 mb-4" *ngFor="let wallet of wallets">
+    <div class="card wallet-card shadow-sm h-100">
+      <div class="card-body">
+
+        <div class="wallet-header">
+          <h5 class="wallet-title">{{ wallet.name }}</h5>
+          <div class="wallet-icon">
+            <i class="bi bi-wallet2"></i>
           </div>
+        </div>
 
-          <h3 class="mb-1">
-            {{ wallet.balance | number:'1.0-2'}} {{ wallet.currency }}
-          </h3>
+        <div class="wallet-balance">
+          {{ wallet.balance | number:'1.0-2' }} {{ wallet.currency }}
+        </div>
 
-          <p class="text-muted mb-0">{{ wallet.description }}</p>
+        <p class="wallet-description">{{ wallet.description }}</p>
+
+        <div class="wallet-actions">
+          <button class="btn btn-sm btn-outline-primary" (click)="openTransactions(wallet)" title="Transactions">
+            <i class="bi bi-list-ul"></i> <span class="btn-text">Transactions</span>
+          </button>
+          <button class="btn btn-sm btn-outline-secondary" (click)="editWallet(wallet)" title="Edit">
+            <i class="bi bi-pencil"></i> <span class="btn-text">Edit</span>
+          </button>
+          <button class="btn btn-sm btn-outline-danger" (click)="openDelete(wallet)" title="Delete">
+            <i class="bi bi-trash"></i> <span class="btn-text">Delete</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+
+
+    <div class="col-12" *ngIf="wallets.length === 0">
+      <p class="text-muted">No wallets found.</p>
+    </div>
+  </div>
+
+</div>
+
+
+<div class="modal-backdrop fade show" *ngIf="showForm || showDelete || showTransactions"></div>
+
+
+
+<div class="modal d-block" tabindex="-1" *ngIf="showForm">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title">{{ editing ? 'Edit wallet' : 'New wallet' }}</h5>
+        <button type="button" class="btn-close" (click)="closeAll()"></button>
+      </div>
+
+      <div class="modal-body">
+        <div class="mb-3">
+          <label class="form-label">Name</label>
+          <input type="text" class="form-control" [(ngModel)]="data.name">
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Description</label>
+          <input type="text" class="form-control" [(ngModel)]="data.description">
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Currency</label>
+          <select class="form-select" [(ngModel)]="data.currency">
+            <option value="HUF">HUF</option>
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Opening balance</label>
+          <input type="number" min="0" class="form-control" [(ngModel)]="data.opening_balance">
         </div>
       </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary" (click)="closeAll()">Cancel</button>
+        <button class="btn btn-success" (click)="save()">Save</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<!-- Torles megerosito modal -->
+<div class="modal d-block" tabindex="-1" *ngIf="showDelete">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title">Delete wallet</h5>
+        <button type="button" class="btn-close" (click)="closeAll()"></button>
+      </div>
+
+      <div class="modal-body">
+        <p class="mb-0">
+          Are you sure you want to delete the wallet
+          <strong>{{ selectedWallet?.name }}</strong>?
+        </p>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary" (click)="closeAll()">Cancel</button>
+        <button class="btn btn-danger" (click)="deleteWallet()">Delete</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<!-- Tranzakciok modal -->
+<div class="modal d-block" tabindex="-1" *ngIf="showTransactions">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title">{{ selectedWallet?.name }} - Transactions</h5>
+        <button type="button" class="btn-close" (click)="closeAll()"></button>
+      </div>
+
+      <div class="modal-body">
+        <div class="table-responsive">
+          <table class="table align-middle">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Note</th>
+                <th>Type</th>
+                <th>Amount</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let transaction of transactions">
+                <td>{{ transaction.transaction_date }}</td>
+                <td>{{ transaction.note }}</td>
+                <td>
+                  <span *ngIf="transaction.type === 'income'" class="badge bg-success">Income</span>
+                  <span *ngIf="transaction.type === 'expense'" class="badge bg-danger">Expense</span>
+                </td>
+                <td class="fw-semibold"
+                    [ngClass]="transaction.type === 'income' ? 'text-success' : 'text-danger'">
+                  {{ transaction.type === 'income' ? '+' : '-' }}
+                  {{ transaction.amount | number:'1.0-2' }} {{ selectedWallet?.currency }}
+                </td>
+              </tr>
+
+              <tr *ngIf="transactions.length === 0">
+                <td colspan="4" class="text-center text-muted py-4">No transactions found.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary" (click)="closeAll()">Close</button>
+      </div>
+
     </div>
   </div>
 </div>

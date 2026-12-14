@@ -52,7 +52,7 @@ export class ApiService {
   }
 
   update(table: string, id: string, data: any){
-    return this.http.patch(`${this.server}/${table}/${id}`, data, this.tokenHeader());
+    return this.http.put(`${this.server}/${table}/${id}`, data, this.tokenHeader());
   }
 
   delete(table: string, id: string){

@@ -1,4 +1,3 @@
-
 <div class="container-fluid">
 
   <div class="d-flex justify-content-between align-items-center mb-4">
@@ -17,57 +16,118 @@
     <p class="mt-2">Loading dashboard...</p>
   </div>
 
-  <div *ngIf="errorMessage" class="alert alert-danger">
-    {{ errorMessage }}
-  </div>
+  <ng-container *ngIf="!loading">
 
-  <div class="row g-4" *ngIf="!loading">
+    <div class="row g-4">
+      <div class="col-md-6 col-xl-3">
+        <div class="card dashboard-card shadow-sm h-100">
+          <div class="card-body">
+            <i class="bi bi-wallet2 dashboard-icon"></i>
+            <h6>Total Balance</h6>
+            <h3>{{ totalBalance | number:'1.0-2' }} {{ currency }}</h3>
+          </div>
+        </div>
+      </div>
 
-    <div class="col-md-6 col-xl-3">
-      <div class="card dashboard-card">
-        <div class="card-body">
-          <i class="bi bi-wallet2 dashboard-icon"></i>
-          <h6>Total Balance</h6>
-          <h3>{{ totalBalance| number:'1.0-2'}} {{ currency }}</h3>
+      <div class="col-md-6 col-xl-3">
+        <div class="card dashboard-card shadow-sm h-100">
+          <div class="card-body">
+            <i class="bi bi-arrow-down-circle dashboard-icon text-success"></i>
+            <h6>Monthly Income</h6>
+            <h3 class="text-success">{{ monthlyIncome | number:'1.0-2' }} {{ currency }}</h3>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-xl-3">
+        <div class="card dashboard-card shadow-sm h-100">
+          <div class="card-body">
+            <i class="bi bi-arrow-up-circle dashboard-icon text-danger"></i>
+            <h6>Monthly Expenses</h6>
+            <h3 class="text-danger">{{ monthlyExpenses | number:'1.0-2' }} {{ currency }}</h3>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-xl-3">
+        <div class="card dashboard-card shadow-sm h-100">
+          <div class="card-body">
+            <i class="bi bi-cash-stack dashboard-icon"></i>
+            <h6>Monthly Balance</h6>
+            <h3 [ngClass]="Balance >= 0 ? 'text-success' : 'text-danger'">
+              {{ Balance | number:'1.0-2' }} {{ currency }}
+            </h3>
+          </div>
         </div>
       </div>
     </div>
 
-    <div class="col-md-6 col-xl-3">
-      <div class="card dashboard-card">
-        <div class="card-body">
-          <i class="bi bi-arrow-down-circle dashboard-icon text-success"></i>
-          <h6>Monthly Income</h6>
-          <h3 class="text-success">
-            {{ monthlyIncome| number:'1.0-2'}} {{ currency }}
-          </h3>
+    <!-- 7.2 Pénztárcák -->
+    <h4 class="mt-5 mb-3">My Wallets</h4>
+    <div class="row g-4">
+      <div class="col-12 col-sm-6 col-xl-4" *ngFor="let wallet of wallets">
+        <div class="card shadow-sm h-100 wallet-card" role="button" (click)="openWallet(wallet)">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h5 class="card-title mb-0">{{ wallet.name }}</h5>
+              <i class="bi bi-wallet2 fs-3"></i>
+            </div>
+            <h3 class="mb-1">{{ wallet.balance | number:'1.0-2' }} {{ wallet.currency }}</h3>
+            <p class="text-muted mb-0">{{ wallet.description }}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12" *ngIf="wallets.length === 0">
+        <p class="text-muted">No wallets found.</p>
+      </div>
+    </div>
+
+    <h4 class="mt-5 mb-3">Last 6 Months</h4>
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div style="position: relative; height: 320px;">
+          <canvas id="chartCanvas"></canvas>
         </div>
       </div>
     </div>
 
-    <div class="col-md-6 col-xl-3">
-      <div class="card dashboard-card">
-        <div class="card-body">
-          <i class="bi bi-arrow-up-circle dashboard-icon text-danger"></i>
-          <h6>Monthly Expenses</h6>
-          <h3 class="text-danger">
-            {{ monthlyExpenses| number:'1.0-2'}} {{ currency }}
-          </h3>
+    <h4 class="mt-5 mb-3">Recent Transactions</h4>
+    <div class="card shadow-sm mb-4">
+      <div class="card-body">
+        <div class="table-responsive">
+          <table class="table align-middle">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Note</th>
+                <th>Type</th>
+                <th>Amount</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let transaction of transactions">
+                <td>{{ formatDate(transaction.transaction_date) }}</td>
+                <td>{{ transaction.note }}</td>
+                <td>
+                  <span *ngIf="transaction.type === 'income'" class="badge bg-success">Income</span>
+                  <span *ngIf="transaction.type === 'expense'" class="badge bg-danger">Expense</span>
+                </td>
+                <td class="fw-semibold"
+                    [ngClass]="transaction.type === 'income' ? 'text-success' : 'text-danger'">
+                  {{ transaction.type === 'income' ? '+' : '-' }}
+                  {{ transaction.amount | number:'1.0-2' }} {{ transaction.currency }}
+                </td>
+              </tr>
+
+              <tr *ngIf="transactions.length === 0">
+                <td colspan="4" class="text-center text-muted py-4">No transactions found.</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </div>
 
-    <div class="col-md-6 col-xl-3">
-      <div class="card dashboard-card">
-        <div class="card-body">
-          <i class="bi bi-cash-stack dashboard-icon"></i>
-          <h6>Monthly Balance</h6>
-          <h3>
-            {{ Balance| number:'1.0-2'}} {{ currency }}
-          </h3>
-        </div>
-      </div>
-    </div>
-
-  </div>
+  </ng-container>
 </div>
