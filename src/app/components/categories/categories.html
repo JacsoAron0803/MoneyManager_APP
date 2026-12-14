@@ -1,1 +1,81 @@
-<p>categories works!</p>
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center">
+        <h2>Categories</h2>
+
+        <button class="btn btn-primary" (click)="addCategory()">
+            Add category
+        </button>
+    </div>
+
+    <hr>
+
+    <div *ngIf="showForm" class="card p-3 mb-4">
+
+        <h4>New category</h4>
+
+        <div class="mb-3">
+            <label class="form-label">Name</label>
+            <input type="text" class="form-control" [(ngModel)]="data.name">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Type</label>
+            <select class="form-select" [(ngModel)]="data.type">
+                <option value="income">Income</option>
+                <option value="expense">Expense</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Color</label>
+            <input type="color" class="form-control form-control-color"
+                   [(ngModel)]="data.color">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Icon</label>
+            <input type="text" class="form-control" [(ngModel)]="data.icon">
+        </div>
+
+        <button class="btn btn-success" (click)="save()">Save</button>
+        <button class="btn btn-secondary mt-2" (click)="showForm = false">
+            Cancel
+        </button>
+
+    </div>
+
+    <div class="row">
+
+        <div class="col-md-4 mb-3" *ngFor="let category of categories">
+
+            <div class="card p-3">
+
+                <h5>{{ category.name }}</h5>
+
+                <p>
+                    Type:
+                    <span *ngIf="category.type === 'income'" class="text-success">
+                        Income
+                    </span>
+
+                    <span *ngIf="category.type === 'expense'" class="text-danger">
+                        Expense
+                    </span>
+                </p>
+
+                <p>Color: {{ category.color }}</p>
+                <p>Icon: {{ category.icon }}</p>
+
+                <button class="btn btn-danger"
+                        (click)="deleteCategory(category.id)">
+                    Delete
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
