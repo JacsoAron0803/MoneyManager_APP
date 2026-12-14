@@ -1,1 +1,79 @@
-<p>statistics works!</p>
+<div class="container mt-4">
+
+    <h2>Statistics</h2>
+    <hr>
+
+    <div class="row g-3">
+
+        <div class="col-md-4">
+            <div class="card p-3">
+                <h5>Total income</h5>
+                <h3 class="text-success">
+                    {{ totalIncome }} HUF
+                </h3>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card p-3">
+                <h5>Total expenses</h5>
+                <h3 class="text-danger">
+                    {{ totalExpense }} HUF
+                </h3>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card p-3">
+                <h5>Balance</h5>
+                <h3>{{ balance }} HUF</h3>
+            </div>
+        </div>
+
+    </div>
+
+    <hr>
+
+    <h4>Transactions</h4>
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Type</th>
+                <th>Amount</th>
+                <th>Category</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr *ngFor="let t of transactions">
+                <td>{{ t.transaction_date | date:'yyyy-MM-dd' }}</td>
+                <td>{{ t.type }}</td>
+                <td>{{ t.amount }} HUF</td>
+                <td>{{ t.category_id }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <hr>
+
+    <h4>Income and Expenses</h4>
+
+    <div class="row mt-4">
+
+        <div class="col-md-6">
+            <div class="card p-3">
+                <canvas #incomeExpenseChart></canvas>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card p-3">
+                <canvas #pieChart></canvas>
+            </div>
+        </div>
+
+    </div>
+
+</div>
