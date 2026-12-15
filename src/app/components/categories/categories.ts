@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ApiService } from '../../services/api.service';
@@ -22,7 +22,10 @@ export class Categories implements OnInit {
     icon: 'bi-tag'
   };
 
-  constructor(private apiService: ApiService) {}
+  constructor(
+    private apiService: ApiService,
+    private cdr: ChangeDetectorRef
+  ) {}
 
   ngOnInit() {
     this.getCategories();
@@ -32,6 +35,7 @@ export class Categories implements OnInit {
     this.apiService.selectAll('categories').subscribe({
       next: (res: any) => {
         this.categories = res;
+        this.cdr.detectChanges();
       },
       error: (err) => console.log(err)
     });

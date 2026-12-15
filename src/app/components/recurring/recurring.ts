@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ApiService } from '../../services/api.service';
@@ -21,7 +21,10 @@ export class Recurring implements OnInit {
 
   data: any = {};
 
-  constructor(private apiService: ApiService) {}
+  constructor(
+    private apiService: ApiService,
+    private cdr: ChangeDetectorRef
+  ) {}
 
   ngOnInit() {
     this.getRecurring();
@@ -33,10 +36,11 @@ export class Recurring implements OnInit {
     this.apiService.selectAll('recurring').subscribe({
       next: (res: any) => {
         this.recurring = res;
+        this.cdr.detectChanges();
       },
       error: (err) => console.log(err)
     });
-  }
+  } 
 
   getWallets() {
     this.apiService.selectAll('wallets').subscribe({
