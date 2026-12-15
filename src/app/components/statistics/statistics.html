@@ -51,7 +51,7 @@
                 <td>{{ t.transaction_date | date:'yyyy-MM-dd' }}</td>
                 <td>{{ t.type }}</td>
                 <td>{{ t.amount }} HUF</td>
-                <td>{{ t.category_id }}</td>
+                <td>{{ getCategoryName(t.category_id) }}</td>
             </tr>
         </tbody>
     </table>

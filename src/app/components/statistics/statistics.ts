@@ -1,32 +1,44 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, AfterViewInit, ViewChild, ElementRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
 import { StatisticsService } from '../../services/statistics';
 import { Chart } from 'chart.js/auto';
-import { ViewChild, ElementRef } from '@angular/core';
 
 @Component({
   selector: 'app-statistics',
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule],
   templateUrl: './statistics.html',
   styleUrl: './statistics.css',
 })
-export class Statistics implements OnInit {
+export class Statistics implements OnInit, AfterViewInit {
+
+  @ViewChild('incomeExpenseChart') incomeExpenseChart!: ElementRef;
+  @ViewChild('pieChart') pieChart!: ElementRef;
 
   transactions: any[] = [];
-  wallets: any[] = [];
   categories: any[] = [];
 
   totalIncome = 0;
   totalExpense = 0;
   balance = 0;
 
+  charts: Chart[] = [];
+
+  viewReady = false;
+  dataReady = false;
+
   constructor(private statisticsService: StatisticsService) {}
 
   ngOnInit() {
     this.loadTransactions();
-    this.loadWallets();
     this.loadCategories();
+  }
+
+  ngAfterViewInit() {
+    this.viewReady = true;
+
+    if (this.dataReady) {
+      this.createCharts();
+    }
   }
 
   loadTransactions() {
@@ -34,15 +46,12 @@ export class Statistics implements OnInit {
       next: (data: any) => {
         this.transactions = data;
         this.calculateStatistics();
-      },
-      error: (err) => console.log(err)
-    });
-  }
 
-  loadWallets() {
-    this.statisticsService.getWallets().subscribe({
-      next: (data: any) => {
-        this.wallets = data;
+        this.dataReady = true;
+
+        if (this.viewReady) {
+          this.createCharts();
+        }
       },
       error: (err) => console.log(err)
     });
@@ -58,30 +67,41 @@ export class Statistics implements OnInit {
   }
 
   calculateStatistics() {
+
     this.totalIncome = 0;
     this.totalExpense = 0;
 
-    this.transactions.forEach(t => {
-      if (t.type === 'income') {
-        this.totalIncome += Number(t.amount);
+    for (let i = 0; i < this.transactions.length; i++) {
+
+      if (this.transactions[i].type === 'income') {
+        this.totalIncome += Number(this.transactions[i].amount);
       }
 
-      if (t.type === 'expense') {
-        this.totalExpense += Number(t.amount);
+      if (this.transactions[i].type === 'expense') {
+        this.totalExpense += Number(this.transactions[i].amount);
       }
-    });
+    }
 
     this.balance = this.totalIncome - this.totalExpense;
   }
 
-  @ViewChild('incomeExpenseChart') incomeExpenseChart!: ElementRef;
-  @ViewChild('pieChart') pieChart!: ElementRef;
+  getCategoryName(id: number) {
 
-  charts: Chart[] = [];
+    for (let i = 0; i < this.categories.length; i++) {
+
+      if (this.categories[i].id == id) {
+        return this.categories[i].name;
+      }
+    }
+
+    return '';
+  }
 
   createCharts() {
 
-    this.charts.forEach(chart => chart.destroy());
+    for (let i = 0; i < this.charts.length; i++) {
+      this.charts[i].destroy();
+    }
 
     const barChart = new Chart(this.incomeExpenseChart.nativeElement, {
       type: 'bar',

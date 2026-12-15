@@ -1,4 +1,3 @@
-
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ApiService } from '../../services/api.service';
@@ -24,6 +23,7 @@ export class Calendar implements OnInit {
   }
 
   loadCalendar() {
+
     this.monthTitle = this.month.format('MMMM YYYY');
 
     let start = this.month.format('YYYY-MM-01');
@@ -35,6 +35,7 @@ export class Calendar implements OnInit {
     let lastDay = moment(end);
 
     let startDay = firstDay.day();
+
     if (startDay === 0) {
       startDay = 7;
     }
@@ -42,6 +43,7 @@ export class Calendar implements OnInit {
     firstDay.subtract(startDay - 1, 'days');
 
     let endDay = lastDay.day();
+
     if (endDay === 0) {
       endDay = 7;
     }
