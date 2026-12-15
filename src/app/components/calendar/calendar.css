@@ -10,6 +10,7 @@
     font-weight: bold;
     padding: 10px;
     background-color: #e9ecef;
+    color: #212529;
 }
 
 .calendar-day {
@@ -18,6 +19,7 @@
     border: 1px solid #dee2e6;
     border-radius: 5px;
     background-color: white;
+    color: #212529;
 }
 
 .other-month {

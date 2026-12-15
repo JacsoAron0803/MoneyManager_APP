@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ApiService } from '../../services/api.service';
 import moment from 'moment';
@@ -16,7 +16,10 @@ export class Calendar implements OnInit {
   days: any[] = [];
   transactions: any[] = [];
 
-  constructor(private apiService: ApiService) {}
+  constructor(
+    private apiService: ApiService,
+    private cdr: ChangeDetectorRef
+  ) {}
 
   ngOnInit() {
     this.loadCalendar();
@@ -65,28 +68,22 @@ export class Calendar implements OnInit {
 
     this.apiService.selectAll('calendar?start=' + start + '&end=' + end).subscribe({
       next: (res: any) => {
-
+        console.log('Calendar adatok:', res);
         this.transactions = res;
-
         for (let i = 0; i < this.transactions.length; i++) {
-
           let date = moment(this.transactions[i].transaction_date).format('YYYY-MM-DD');
-
           for (let j = 0; j < this.days.length; j++) {
-
             if (this.days[j].date === date) {
-
               if (this.transactions[i].type === 'income') {
                 this.days[j].income += Number(this.transactions[i].amount);
               }
-
               if (this.transactions[i].type === 'expense') {
                 this.days[j].expense += Number(this.transactions[i].amount);
               }
-
             }
           }
         }
+        this.cdr.detectChanges();
       },
       error: (err) => console.log(err)
     });

@@ -1,4 +1,4 @@
-import { Component, OnInit, AfterViewInit, ViewChild, ElementRef } from '@angular/core';
+import { Component, OnInit, AfterViewInit, ViewChild, ElementRef, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { StatisticsService } from '../../services/statistics';
 import { Chart } from 'chart.js/auto';
@@ -26,7 +26,10 @@ export class Statistics implements OnInit, AfterViewInit {
   viewReady = false;
   dataReady = false;
 
-  constructor(private statisticsService: StatisticsService) {}
+  constructor(
+  private statisticsService: StatisticsService,
+  private cdr: ChangeDetectorRef
+) {}
 
   ngOnInit() {
     this.loadTransactions();
@@ -44,10 +47,13 @@ export class Statistics implements OnInit, AfterViewInit {
   loadTransactions() {
     this.statisticsService.getTransactions().subscribe({
       next: (data: any) => {
+
         this.transactions = data;
         this.calculateStatistics();
 
         this.dataReady = true;
+
+        this.cdr.detectChanges();
 
         if (this.viewReady) {
           this.createCharts();

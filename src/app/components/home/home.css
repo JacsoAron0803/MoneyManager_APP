@@ -2,6 +2,7 @@
 .home-page {
   background: #f8faf9;
   min-height: 100vh;
+  color: #212529;
 }
 
 .min-vh-75 {
@@ -66,6 +67,64 @@
 .feature-icon {
   font-size: 35px;
   color: #198754;
+}
+
+/* Dark mode */
+
+:host-context(.dark-mode) .home-page,
+:host-context(.dark-theme) .home-page,
+:host-context([data-bs-theme="dark"]) .home-page {
+  background: #15251e;
+  color: white;
+}
+
+:host-context(.dark-mode) .finance-card,
+:host-context(.dark-theme) .finance-card,
+:host-context([data-bs-theme="dark"]) .finance-card {
+  background: #263a32;
+  color: white;
+}
+
+:host-context(.dark-mode) .stat-box,
+:host-context(.dark-theme) .stat-box,
+:host-context([data-bs-theme="dark"]) .stat-box {
+  background: #344b40;
+  color: white;
+}
+
+:host-context(.dark-mode) .feature-card,
+:host-context(.dark-theme) .feature-card,
+:host-context([data-bs-theme="dark"]) .feature-card {
+  background: #263a32;
+  color: white;
+  border-color: #40564b;
+}
+
+:host-context(.dark-mode) .home-page .bg-light,
+:host-context(.dark-theme) .home-page .bg-light,
+:host-context([data-bs-theme="dark"]) .home-page .bg-light {
+  background: #344b40 !important;
+}
+
+:host-context(.dark-mode) .home-page .text-secondary,
+:host-context(.dark-theme) .home-page .text-secondary,
+:host-context([data-bs-theme="dark"]) .home-page .text-secondary {
+  color: #c3d0c8 !important;
+}
+
+:host-context(.dark-mode) .home-page h1,
+:host-context(.dark-mode) .home-page h4,
+:host-context(.dark-mode) .home-page h5,
+:host-context(.dark-mode) .home-page h6,
+:host-context(.dark-theme) .home-page h1,
+:host-context(.dark-theme) .home-page h4,
+:host-context(.dark-theme) .home-page h5,
+:host-context(.dark-theme) .home-page h6,
+:host-context([data-bs-theme="dark"]) .home-page h1,
+:host-context([data-bs-theme="dark"]) .home-page h4,
+:host-context([data-bs-theme="dark"]) .home-page h5,
+:host-context([data-bs-theme="dark"]) .home-page h6 {
+  color: white;
 }
 
 @media (max-width: 991px) {
