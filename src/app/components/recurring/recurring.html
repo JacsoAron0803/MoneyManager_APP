@@ -1,1 +1,181 @@
-<p>recurring works!</p>
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Recurring Transactions</h2>
+
+        <button class="btn btn-success" (click)="createRecurring()">
+            New recurring transaction
+        </button>
+    </div>
+
+    <div class="row">
+
+        <div class="col-md-6 col-lg-4 mb-3"
+             *ngFor="let item of recurring">
+
+            <div class="card p-3 h-100">
+
+                <h5>
+                    {{ getCategoryName(item.category_id) }}
+                </h5>
+
+                <h4 [class.text-success]="item.type === 'income'"
+                    [class.text-danger]="item.type === 'expense'">
+                    {{ item.amount }} HUF
+                </h4>
+
+                <p>Type: {{ item.type }}</p>
+                <p>Wallet: {{ getWalletName(item.wallet_id) }}</p>
+                <p>Frequency: {{ item.frequency }}</p>
+                <p>Start: {{ item.start_date | date:'yyyy-MM-dd' }}</p>
+                <p>Next payment: {{ item.next_due_date | date:'yyyy-MM-dd' }}</p>
+
+                <p>
+                    Status:
+                    <span *ngIf="item.is_active == 1" class="text-success">
+                        Active
+                    </span>
+                    <span *ngIf="item.is_active == 0" class="text-danger">
+                        Paused
+                    </span>
+                </p>
+
+                <div class="d-flex gap-2 mt-auto">
+
+                    <button class="btn btn-primary btn-sm"
+                            (click)="editRecurring(item)">
+                        Edit
+                    </button>
+
+                    <button class="btn btn-warning btn-sm"
+                            (click)="changeStatus(item)">
+                        {{ item.is_active == 1 ? 'Pause' : 'Activate' }}
+                    </button>
+
+                    <button class="btn btn-danger btn-sm"
+                            (click)="deleteRecurring(item)">
+                        Delete
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div *ngIf="recurring.length === 0" class="alert alert-info">
+        No recurring transactions found.
+    </div>
+
+</div>
+
+
+<div class="modal-backdrop fade show" *ngIf="showForm"></div>
+
+<div class="modal d-block" tabindex="-1" *ngIf="showForm">
+
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    {{ editing ? 'Edit recurring transaction' : 'New recurring transaction' }}
+                </h5>
+
+                <button class="btn-close" (click)="showForm = false"></button>
+            </div>
+
+            <div class="modal-body">
+
+                <div class="mb-3">
+                    <label class="form-label">Type</label>
+
+                    <select class="form-select" [(ngModel)]="data.type"
+                            (change)="typeChanged()">
+                        <option value="income">Income</option>
+                        <option value="expense">Expense</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Wallet</label>
+
+                    <select class="form-select" [(ngModel)]="data.wallet_id">
+                        <option value="">Select wallet</option>
+                        <option *ngFor="let wallet of wallets" [ngValue]="wallet.id">
+                            {{ wallet.name }}
+                        </option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Category</label>
+
+                    <select class="form-select" [(ngModel)]="data.category_id">
+                        <option value="">Select category</option>
+                        <option *ngFor="let category of formCategories()" [ngValue]="category.id">
+                            {{ category.name }}
+                        </option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Amount</label>
+                    <input type="number" class="form-control"
+                           [(ngModel)]="data.amount">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Note</label>
+                    <input type="text" class="form-control"
+                           [(ngModel)]="data.note">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Frequency</label>
+
+                    <select class="form-select" [(ngModel)]="data.frequency">
+                        <option value="daily">Daily</option>
+                        <option value="weekly">Weekly</option>
+                        <option value="monthly">Monthly</option>
+                        <option value="yearly">Yearly</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Start date</label>
+                    <input type="date" class="form-control"
+                           [(ngModel)]="data.start_date">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">End date (optional)</label>
+                    <input type="date" class="form-control"
+                           [(ngModel)]="data.end_date">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Next due date</label>
+                    <input type="date" class="form-control"
+                           [(ngModel)]="data.next_due_date">
+                </div>
+
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-secondary" (click)="showForm = false">
+                    Cancel
+                </button>
+
+                <button class="btn btn-success" (click)="save()">
+                    Save
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+</div>
